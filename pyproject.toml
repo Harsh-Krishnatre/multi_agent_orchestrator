@@ -1,0 +1,32 @@
+[project]
+name = "smartsync"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "celery>=5.6.2",
+    "dspy-ai>=3.1.3",
+    "fastapi>=0.129.0",
+    "fastmcp>=0.1.0",
+    "google-generativeai>=0.8.6",
+    "langchain-community>=0.4.1",
+    "langchain-openai>=1.1.10",
+    "langchain-text-splitters>=1.1.1",
+    "openai>=2.21.0",
+    "pymysql>=1.1.1",
+    "python-dotenv>=1.0.0",
+    "psycopg2-binary>=2.9.9",
+    "qdrant-client>=1.16.2",
+    "redis>=5.0.8",
+    "sqlalchemy>=2.0.35",
+    "tiktoken>=0.8.0",
+    "elasticsearch>=8.15.1,<9.0.0",
+    "uvicorn>=0.41.0",
+    "pypdf>=6.8.0",
+    "rank-bm25>=0.2.2",
+    # Phase 1/3/5 — A2A migration additions
+    "pyyaml>=6.0.2",          # agent card YAML parsing
+    "aiohttp>=3.9.0",         # A2A gateway remote agent HTTP calls (Phase 5)
+    "ngrok>=1.4.0",
+]

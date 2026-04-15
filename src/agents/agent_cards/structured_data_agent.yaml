@@ -1,0 +1,31 @@
+name: Structured Data Agent
+version: "1.0.0"
+source_type: structured_data
+description: >
+  Handles structured data queries for Redis, Elasticsearch, and generic
+  structured datasources. Use when the query involves cache lookups, full-text
+  index searches, key-value lookups, or structured data not served by a SQL agent.
+  DO NOT use for conceptual questions or product documentation — those belong
+  to the Document Retrieval Agent.
+keywords:
+  - redis
+  - elasticsearch
+  - cache
+  - index
+  - structured
+  - key-value
+  - search index
+  - cache lookup
+  - session
+  - ttl
+input_schema:
+  type: object
+  required:
+    - query
+  properties:
+    query:
+      type: string
+      description: "Natural-language query for structured-data retrieval"
+    db_url:
+      type: string
+      description: "Optional connection URL override"

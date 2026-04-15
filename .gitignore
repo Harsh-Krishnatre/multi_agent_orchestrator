@@ -1,0 +1,36 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+db/**
+qdrant_storage/**
+docs/**
+assets/**
+
+frontend/node_modules/
+
+.env
+logs/*.log
+
+# Dev/debug scripts — not part of the server
+check_api_key_details.py
+ingest_all_gitbook_spaces.py
+Multi-Agent-LLM-Chatbot.postman_collection.json
+examples/
+
+frontend
+examples
+test
+.vscode
+.pytest_cache
+qdrant_storage
+chat.sh
+
+*.log
+.ssh/

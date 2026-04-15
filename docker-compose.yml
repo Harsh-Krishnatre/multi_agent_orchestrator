@@ -1,0 +1,79 @@
+version: '3.8'
+
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: qdrant_db
+    ports:
+      - "6333:6333"   # REST API & Dashboard
+      - "6334:6334"   # gRPC API (High-speed)
+    volumes:
+      - ./qdrant_storage:/qdrant/storage
+    restart: always
+    environment:
+      - QDRANT__SERVICE__API_KEY=${QDRANT_API_KEY:-}
+      - QDRANT__SERVICE__ENABLE_DASHBOARD=true
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis_state
+    ports:
+      - "6380:6379"
+    restart: always
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # api:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #   container_name: chatbot_api
+  #   ports:
+  #     - "8000:8000"
+  #   depends_on:
+  #     qdrant:
+  #       condition: service_healthy
+  #     redis:
+  #       condition: service_healthy
+  #   environment:
+  #     - QDRANT_HOST=qdrant
+  #     - QDRANT_PORT=6333
+  #     - QDRANT_API_KEY=${QDRANT_API_KEY:-}
+  #     - VECTOR_SIZE=${VECTOR_SIZE:-3072}
+  #     - REDIS_HOST=redis
+  #     - REDIS_PORT=6379
+  #     - REDIS_DB=${REDIS_DB:-0}
+  #     - REDIS_KEY_PREFIX=${REDIS_KEY_PREFIX:-chatbot:status}
+  #     - REDIS_STATUS_TTL=${REDIS_STATUS_TTL:-86400}
+  #     - ELASTICSEARCH_URL=${ELASTICSEARCH_URL:-}
+  #     - ELASTICSEARCH_INDEXES=${ELASTICSEARCH_INDEXES:-}
+  #     - GITBOOK_API_KEY=${GITBOOK_API_KEY:-}
+  #     - GITBOOK_URI=${GITBOOK_URI:-}
+  #     - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3000}
+  #     - RUN_INGESTION_ON_STARTUP=${RUN_INGESTION_ON_STARTUP:-false}
+  #     - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+  #     - LLM_MODEL=${LLM_MODEL:-gpt-4o-mini}
+  #     - LLM_MODEL_FAST=${LLM_MODEL_FAST:-gpt-4o-mini}
+  #     - LLM_MODEL_HEAVY=${LLM_MODEL_HEAVY:-gpt-4.1}
+  #     - EMBEDDING_MODEL=${EMBEDDING_MODEL:-text-embedding-3-large}
+  #     - VECTOR_SIZE=${VECTOR_SIZE:-3072}
+  #   restart: always
+  #   healthcheck:
+  #     test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+  #     interval: 30s
+  #     timeout: 10s
+  #     retries: 3
+  #     start_period: 40s
+
+volumes:
+  qdrant_storage:

@@ -1,0 +1,41 @@
+name: SQL Database Agent
+version: "1.0.0"
+source_type: postgres
+description: >
+  Executes read-only SQL SELECT queries against a PostgreSQL or MySQL database.
+  Use ONLY for structured data retrieval that requires live database rows: listing
+  records, counting rows, aggregations, filtering by status/date/value, joining
+  tables (drivers, trips, vehicles, fleet, assignments, orders, etc.).
+  DO NOT use for conceptual questions, explanations, how-to guides, feature
+  descriptions, or any question asking "how does X work" or "what is X" —
+  those belong to the Document Retrieval Agent.
+keywords:
+  - sql
+  - query
+  - database
+  - table
+  - postgres
+  - mysql
+  - rows
+  - schema
+  - select
+  - list drivers
+  - list vehicles
+  - list trips
+  - count
+  - active drivers
+  - suspended drivers
+  - filter by status
+  - show records
+  - find records
+input_schema:
+  type: object
+  required:
+    - query
+  properties:
+    query:
+      type: string
+      description: "Natural-language question to answer by querying the database"
+    db_url:
+      type: string
+      description: "Optional override connection URL"

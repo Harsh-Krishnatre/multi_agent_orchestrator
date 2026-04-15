@@ -1,0 +1,64 @@
+name: Document Retrieval Agent
+version: "1.0.0"
+source_type: document
+description: >
+  Performs semantic search over uploaded documents, PDFs, GitBook pages, and
+  knowledge-base articles. Returns a structured Markdown response with a Summary
+  (2-3 sentences), optional Key Points bullets, and References — all within 500
+  words. Use for: conceptual questions, feature explanations, how-to guides,
+  process descriptions, policy documents, product documentation, and any query
+  asking "how does X work", "what is X", "explain X", or "tell me about X".
+  Examples: "how does route planning work", "what is geofence", "explain fuel
+  management", "how does trip assignment work in TripHub", "what is POI".
+  Also use for any product-specific questions about TripHub, Bolt, or other
+  documented platforms — even if they mention entity names like drivers, trips,
+  or routes in a conceptual rather than data-retrieval context.
+keywords:
+  - document
+  - pdf
+  - docs
+  - gitbook
+  - search
+  - knowledge
+  - explain
+  - overview
+  - what is
+  - how does
+  - how to
+  - how is
+  - guide
+  - feature
+  - concept
+  - works
+  - process
+  - functionality
+  - introduction
+  - description
+  - meaning
+  - triphub
+  - bolt
+  - geofence
+  - poi
+  - fuel management
+  - route planning
+  - trip planning
+  - assignment
+  - documentation
+input_schema:
+  type: object
+  required:
+    - query
+  properties:
+    query:
+      type: string
+      description: "Natural-language question to answer from indexed documents"
+    collection_name:
+      type: string
+      description: "Optional Qdrant collection name override"
+output_format:
+  template: |
+    ## <title>
+    **Summary:** <2-3 sentence answer>
+    **Key Points:**
+    - <point>
+  max_words: 500
